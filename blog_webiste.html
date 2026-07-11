@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronicle & Co. · modern blog</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf9f8;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e1e2a;
+      line-height: 1.6;
+      padding: 1.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04), 0 10px 20px rgba(0, 0, 0, 0.02);
+      padding: 2rem 2.5rem;
+    }
+
+    /* header / nav */
+    .blog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #edeae6;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e1e2a 0%, #3e3e5e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo i {
+      -webkit-text-fill-color: #d4a373;
+      margin-right: 6px;
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      color: #3b3b4a;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-size: 1rem;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: #d4a373;
+      border-bottom-color: #d4a373;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .search-icon {
+      font-size: 1.2rem;
+      color: #5f5f72;
+      cursor: default;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #d4a373;
+      color: #1e1e2a;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      cursor: default;
+    }
+
+    .btn-outline i {
+      margin-right: 6px;
+    }
+
+    /* hero */
+    .hero {
+      background: #f2efe9;
+      border-radius: 2rem;
+      padding: 2.5rem 2.8rem;
+      margin-bottom: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background-image: radial-gradient(circle at 100% 0%, rgba(212, 163, 115, 0.06) 0%, transparent 60%);
+    }
+
+    .hero-text h1 {
+      font-size: 2.6rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      max-width: 550px;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(145deg, #d4a373, #b5835a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text p {
+      margin-top: 0.8rem;
+      color: #3f3f50;
+      font-size: 1.1rem;
+      max-width: 420px;
+    }
+
+    .hero-illustration {
+      font-size: 4.8rem;
+      color: #d4a373;
+      opacity: 0.8;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 0.6rem 1.4rem;
+      border-radius: 80px;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    /* featured */
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-label h2 {
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-label a {
+      color: #8a7a6a;
+      text-decoration: none;
+      font-weight: 450;
+      font-size: 0.95rem;
+      border-bottom: 1px dashed #cfc4b8;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .featured-card {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.6rem 1.8rem 1.8rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: all 0.25s;
+      border: 1px solid #f0ece6;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-6px);
+      border-color: #e3d7cc;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: #ede7e0;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #4d3f32;
+      text-transform: uppercase;
+    }
+
+    .featured-card h3 {
+      font-size: 1.4rem;
+      margin: 0.8rem 0 0.4rem;
+      font-weight: 630;
+      line-height: 1.3;
+    }
+
+    .featured-card p {
+      color: #4e4e5e;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+      color: #6c6c7e;
+      border-top: 1px solid #efebe6;
+      padding-top: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .card-meta i {
+      color: #d4a373;
+      width: 1.2rem;
+    }
+
+    .card-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* recent posts */
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .recent-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #fcfaf8;
+      padding: 1rem 1.8rem;
+      border-radius: 3rem;
+      border: 1px solid #f0ebe5;
+      transition: 0.2s;
+    }
+
+    .recent-item:hover {
+      background: white;
+      border-color: #ddd2c6;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
+    }
+
+    .recent-info {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .recent-info .badge {
+      background: #e7dfd6;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #3d3329;
+    }
+
+    .recent-info h4 {
+      font-weight: 550;
+      font-size: 1.1rem;
+    }
+
+    .recent-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      color: #636375;
+      font-size: 0.9rem;
+    }
+
+    .recent-meta i {
+      color: #d4a373;
+      margin-right: 4px;
+    }
+
+    /* newsletter / footer */
+    .newsletter {
+      background: #f3efe9;
+      border-radius: 2.5rem;
+      padding: 2rem 2.8rem;
+      margin: 2rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .newsletter h3 {
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+
+    .newsletter p {
+      color: #3d3d4e;
+      max-width: 320px;
+    }
+
+    .news-input {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.4rem;
+    }
+
+    .news-input input {
+      padding: 0.7rem 1.2rem;
+      border: 1px solid #dbd0c4;
+      border-radius: 60px;
+      background: white;
+      font-size: 0.95rem;
+      width: 220px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .news-input input:focus {
+      border-color: #d4a373;
+      box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.15);
+    }
+
+    .news-input button {
+      background: #1e1e2a;
+      border: none;
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: default;
+      transition: 0.15s;
+      letter-spacing: 0.3px;
+    }
+
+    .news-input button i {
+      margin-right: 6px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-top: 1.8rem;
+      margin-top: 1.2rem;
+      border-top: 1px solid #e7e1da;
+      font-size: 0.9rem;
+      color: #585869;
+    }
+
+    .footer-social i {
+      font-size: 1.2rem;
+      margin-left: 1rem;
+      color: #6b5f51;
+      transition: 0.2s;
+      cursor: default;
+    }
+
+    .footer-social i:hover {
+      color: #d4a373;
+    }
+
+    /* responsiveness */
+    @media (max-width: 750px) {
+      .container { padding: 1.5rem; }
+      .blog-header { flex-direction: column; align-items: start; gap: 0.8rem; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; }
+      .hero { flex-direction: column; align-items: start; gap: 1.2rem; }
+      .hero-text h1 { font-size: 2rem; }
+      .recent-item { flex-direction: column; align-items: start; gap: 0.6rem; }
+      .newsletter { flex-direction: column; align-items: start; gap: 1.2rem; }
+      .news-input input { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 1rem; }
+      .hero { padding: 1.8rem; }
+      .featured-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header -->
+  <header class="blog-header">
+    <div class="logo">
+      <i class="fas fa-feather-alt"></i> Chronicle & Co.
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Articles</a>
+      <a href="#">Culture</a>
+      <a href="#">Tech</a>
+      <a href="#">About</a>
+    </div>
+    <div class="header-actions">
+      <span class="search-icon"><i class="fas fa-search"></i></span>
+      <span class="btn-outline"><i class="fas fa-pen-fancy"></i> Write</span>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Stories that <span>stay</span> with you</h1>
+      <p>Explore curated writing on design, technology, and the art of slow living.</p>
+    </div>
+    <div class="hero-illustration">
+      <i class="fas fa-book-open"></i>
+    </div>
+  </section>
+
+  <!-- featured -->
+  <div class="section-label">
+    <h2><i class="fas fa-star" style="color: #d4a373; margin-right: 10px;"></i>Featured stories</h2>
+    <a href="#">View all <i class="fas fa-arrow-right" style="margin-left: 4px;"></i></a>
+  </div>
+
+  <div class="featured-grid">
+    <article class="featured-card">
+      <span class="card-tag"><i class="far fa-clock" style="margin-right: 5px;"></i> 6 min read</span>
+      <h3>Digital minimalism in a noisy world</h3>
+      <p>How to reclaim focus and build a more intentional relationship with your devices.</p>
+      <div class="card-meta">
+        <span><i class="fas fa-user-circle"></i> Lena M.</span>
+        <span><i class="far fa-calendar-alt"></i> Apr 12, 2026</span>
+      </div>
+    </article>
+    <article class="featured-card">
+      <span class="card-tag"><i class="fas fa-palette"></i> design</span>
+      <h3>The poetry of Japanese interiors</h3>
+      <p>Wabi-sabi, natural light, and the quiet beauty of imperfection in modern spaces.</p>
+      <div class="card-meta">
+        <span><i class="fas fa-user-circle"></i> Hiro T.</span>
+        <span><i class="far fa-calendar-alt"></i> Apr 5, 2026</span>
+      </div>
+    </article>
+    <article class="featured-card">
+      <span class="card-tag"><i class="fas fa-code"></i> dev</span>
+      <h3>Building with web components in 2026</h3>
+      <p>Reusable, lightweight, and framework‑agnostic — the return of native standards.</p>
+      <div class="card-meta">
+        <span><i class="fas fa-user-circle"></i> Alex R.</span>
+        <span><i class="far fa-calendar-alt"></i> Mar 28, 2026</span>
+      </div>
+    </article>
+  </div>
+
+  <!-- recent posts -->
+  <div class="section-label">
+    <h2><i class="fas fa-feather" style="color: #d4a373; margin-right: 10px;"></i>Recent posts</h2>
+    <a href="#">More <i class="fas fa-arrow-right" style="margin-left: 4px;"></i></a>
+  </div>
+
+  <div class="recent-list">
+    <div class="recent-item">
+      <div class="recent-info">
+        <span class="badge">perspective</span>
+        <h4>Why we crave analog in a digital age</h4>
+      </div>
+      <div class="recent-meta">
+        <span><i class="far fa-calendar-alt"></i> Apr 10, 2026</span>
+        <span><i class="far fa-comment"></i> 14</span>
+      </div>
+    </div>
+    <div class="recent-item">
+      <div class="recent-info">
+        <span class="badge">travel</span>
+        <h4>Slow roads through the Scottish highlands</h4>
+      </div>
+      <div class="recent-meta">
+        <span><i class="far fa-calendar-alt"></i> Apr 7, 2026</span>
+        <span><i class="far fa-comment"></i> 9</span>
+      </div>
+    </div>
+    <div class="recent-item">
+      <div class="recent-info">
+        <span class="badge">reading</span>
+        <h4>Books that changed how I see the world</h4>
+      </div>
+      <div class="recent-meta">
+        <span><i class="far fa-calendar-alt"></i> Apr 2, 2026</span>
+        <span><i class="far fa-comment"></i> 23</span>
+      </div>
+    </div>
+    <div class="recent-item">
+      <div class="recent-info">
+        <span class="badge">mindfulness</span>
+        <h4>Morning rituals for creative clarity</h4>
+      </div>
+      <div class="recent-meta">
+        <span><i class="far fa-calendar-alt"></i> Mar 26, 2026</span>
+        <span><i class="far fa-comment"></i> 18</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- newsletter + footer -->
+  <div class="newsletter">
+    <div>
+      <h3><i class="fas fa-envelope" style="color: #d4a373; margin-right: 10px;"></i>Letters from the edit</h3>
+      <p>Fresh stories, curated reads, and a dash of inspiration — once a week.</p>
+    </div>
+    <div class="news-input">
+      <input type="email" placeholder="you@example.com" value="hello@chronicle.co">
+      <button><i class="fas fa-paper-plane"></i> Subscribe</button>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Chronicle & Co. · crafted with ☕</span>
+    <div class="footer-social">
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-github"></i>
+      <i class="fab fa-mastodon"></i>
+    </div>
+  </div>
+</div>
+</body>
+</html>
